@@ -223,12 +223,11 @@
                     </a>
                     <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
                         <div class="w-56 bg-white border border-stone-200 rounded-xl shadow-lg p-2 text-sm">
-                            <a href="/effet-pierre" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Carrelage Effet Pierre</a>
-                            <a href="/effet-marbre" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Carrelage Effet Marbre</a>
-                            <a href="/effet-bois" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Parquet Céramique Effet Bois</a>
-                            <a href="/effet-beton" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Carrelage Effet Béton</a>
-                            <a href="/exterieur-r11" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Dalles Extérieur R11</a>
-                            <a href="/#catalogue" class="block px-3 py-2 rounded-lg hover:bg-stone-100 font-semibold text-forest-800 border-t border-stone-100 mt-1">Tous les modèles</a>
+                            <a href="/#catalogue" onclick="setCategory('Carrelage Sol')" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Carrelage Sol</a>
+                            <a href="/#catalogue" onclick="setCategory('Carrelage Mural')" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Carrelage Mural</a>
+                            <a href="/#catalogue" onclick="setCategory('Carrelage Extérieur')" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Carrelage Extérieur</a>
+                            <a href="/#catalogue" onclick="setCategory('Dalle Extérieure')" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Dalle Extérieure (20 mm)</a>
+                            <a href="/#catalogue" onclick="setCategory('Tous')" class="block px-3 py-2 rounded-lg hover:bg-stone-100 font-semibold text-forest-800 border-t border-stone-100 mt-1">Tous les modèles</a>
                         </div>
                     </div>
                 </div>
@@ -260,12 +259,11 @@
         </div>
         <!-- Navigation Mobile secondaire -->
         <div class="lg:hidden border-t border-stone-100 bg-stone-50/90 px-4 py-2 flex items-center justify-between text-xs font-medium text-stone-600 overflow-x-auto no-scrollbar gap-5">
-            <a href="/#catalogue" class="whitespace-nowrap hover:text-forest-700">Catalogue</a>
-            <a href="/effet-pierre" class="whitespace-nowrap hover:text-forest-700">Effet Pierre</a>
-            <a href="/effet-marbre" class="whitespace-nowrap hover:text-forest-700">Effet Marbre</a>
-            <a href="/effet-bois" class="whitespace-nowrap hover:text-forest-700">Effet Bois</a>
-            <a href="/effet-beton" class="whitespace-nowrap hover:text-forest-700">Effet Béton</a>
-            <a href="/exterieur-r11" class="whitespace-nowrap hover:text-forest-700">Extérieur R11</a>
+            <a href="/#catalogue" onclick="setCategory('Tous')" class="whitespace-nowrap hover:text-forest-700">Catalogue</a>
+            <a href="/#catalogue" onclick="setCategory('Carrelage Sol')" class="whitespace-nowrap hover:text-forest-700">Carrelage Sol</a>
+            <a href="/#catalogue" onclick="setCategory('Carrelage Mural')" class="whitespace-nowrap hover:text-forest-700">Carrelage Mural</a>
+            <a href="/#catalogue" onclick="setCategory('Carrelage Extérieur')" class="whitespace-nowrap hover:text-forest-700">Carrelage Extérieur</a>
+            <a href="/#catalogue" onclick="setCategory('Dalle Extérieure')" class="whitespace-nowrap hover:text-forest-700">Dalle Extérieure</a>
             <a href="#fournitures" class="whitespace-nowrap hover:text-forest-700">Fournitures</a>
             <a href="#echantillons" class="whitespace-nowrap hover:text-forest-700">Échantillons</a>
             <a href="#simulateur" class="whitespace-nowrap text-forest-700 font-semibold">Pose &amp; TVA 10%</a>
@@ -465,26 +463,14 @@
             </div>
 
             <!-- Filtres par style -->
-            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8">
-                <a href="/#catalogue" data-cat="Tous" class="cat-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-900 text-white shadow-xs whitespace-nowrap">
-                    Tous les modèles
-                </a>
-                <a href="/effet-pierre" data-cat="Effet Pierre" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">
-                    Effet Pierre
-                </a>
-                <a href="/effet-marbre" data-cat="Effet Marbre" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">
-                    Effet Marbre
-                </a>
-                <a href="/effet-bois" data-cat="Effet Bois" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">
-                    Effet Bois
-                </a>
-                <a href="/effet-beton" data-cat="Effet Béton" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">
-                    Effet Béton
-                </a>
-                <a href="/exterieur-r11" data-cat="Extérieur R11" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">
-                    Extérieur R11
-                </a>
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3">
+                <button type="button" onclick="setCategory('Tous')" data-cat="Tous" class="cat-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-900 text-white shadow-xs whitespace-nowrap">Tous les modèles</button>
+                <button type="button" onclick="setCategory('Carrelage Sol')" data-cat="Carrelage Sol" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">Carrelage Sol</button>
+                <button type="button" onclick="setCategory('Carrelage Mural')" data-cat="Carrelage Mural" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">Carrelage Mural</button>
+                <button type="button" onclick="setCategory('Carrelage Extérieur')" data-cat="Carrelage Extérieur" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">Carrelage Extérieur</button>
+                <button type="button" onclick="setCategory('Dalle Extérieure')" data-cat="Dalle Extérieure" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 whitespace-nowrap">Dalle Extérieure (20 mm)</button>
             </div>
+            <div id="size-subfilters" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6"></div>
 
             <!-- Grille Produits Épurée -->
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -773,11 +759,10 @@
                 <div>
                     <h4 class="font-display font-semibold text-sm text-white uppercase tracking-wider mb-4">Catalogue &amp; Services</h4>
                     <ul class="space-y-2.5 text-xs text-stone-400">
-                        <li><a href="/effet-pierre" class="hover:text-white transition-colors">Carrelage Effet Pierre</a></li>
-                        <li><a href="/effet-marbre" class="hover:text-white transition-colors">Carrelage Effet Marbre</a></li>
-                        <li><a href="/effet-bois" class="hover:text-white transition-colors">Parquet Céramique Effet Bois</a></li>
-                        <li><a href="/effet-beton" class="hover:text-white transition-colors">Carrelage Effet Béton</a></li>
-                        <li><a href="/exterieur-r11" class="hover:text-white transition-colors">Dalles Terrasse Extérieur R11</a></li>
+                        <li><a href="/#catalogue" onclick="setCategory('Carrelage Sol')" class="hover:text-white transition-colors">Carrelage Sol</a></li>
+                        <li><a href="/#catalogue" onclick="setCategory('Carrelage Mural')" class="hover:text-white transition-colors">Carrelage Mural</a></li>
+                        <li><a href="/#catalogue" onclick="setCategory('Carrelage Extérieur')" class="hover:text-white transition-colors">Carrelage Extérieur</a></li>
+                        <li><a href="/#catalogue" onclick="setCategory('Dalle Extérieure')" class="hover:text-white transition-colors">Dalle Extérieure (20 mm)</a></li>
                         <li><a href="#fournitures" class="hover:text-white transition-colors">Colles C2TE S1 &amp; Joints Pro</a></li>
                     </ul>
                 </div>
